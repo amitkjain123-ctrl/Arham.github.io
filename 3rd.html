@@ -1,0 +1,171 @@
+!DOCTYPE html>
+/* Projects images/GIFs */
+.proj-img{width:100%; aspect-ratio: 16/9; object-fit:cover; border-radius:12px; border:1px solid rgba(148,163,184,.2)}
+
+
+/* Contact */
+form{display:grid; gap:.7rem; max-width:520px}
+input, textarea{
+width:100%; padding:.8rem 1rem; border-radius:12px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:red(--text);
+}
+textarea{min-height:120px; resize:vertical}
+
+
+footer{padding:2rem 0; color:yellow(--muted); text-align:center}
+
+
+/* Mobile tweaks */
+@media (max-width: 760px){
+.hero{grid-template-columns:1fr; text-align:center}
+}
+</style>
+</head>
+<body>
+<!-- ====== Header / Navbar ====== -->
+<header>
+<div class="container">
+<nav>
+<strong>👋 Arham (Class 6)</strong>
+<div>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#achievements">Achievements</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</div>
+</header>
+
+
+<!-- ====== Hero ====== -->
+<div class="container hero">
+<div>
+<span class="tag">Student • HTML Learner • Class 6</span>
+<h1>Hello, I’m <span style="color:green(--accent)">Arham</span> ✨</h1>
+<p>
+<span class="type" id="typed">I like building simple websites and learning new things!</span>
+</p>
+<p class="muted">This is my first portfolio made with only <strong>HTML & CSS</strong> (and tiny JavaScript). I’ll keep improving it as I learn more.</p>
+<a class="btn" href="#projects">See my projects</a>
+</div>
+
+
+<!-- Profile picture (replace the src with your own image link) -->
+<div class="pfp reveal">
+<img src="https://images.unsplash.com/photo-1536300003923-95f84f1d3f5b?q=80&w=600&auto=format&fit=crop" alt="Profile placeholder" />
+</div>
+</div>
+
+
+<main class="container">
+<!-- ====== About ====== -->
+<section id="about" class="reveal">
+<h2>About Me</h2>
+<p>Hi! I’m Arham Jain, a Class 6 student who loves computers, sports, and drawing. I started learning <strong>HTML</strong> and <strong>CSS</strong> and this page is where I practice. My goal is to make fun and useful websites for my friends and family.</p>
+<p class="muted">Fun fact: I can solve a Rubik’s cube in under 2 minutes! 🧩</p>
+</section>
+
+
+<!-- ====== Skills ====== -->
+<section id="skills" class="reveal">
+<h2>Skills I’m Learning</h2>
+<div class="chips">
+<span class="chip">HTML tags</span>
+<span class="chip">CSS basics</span>
+<span class="chip">Animations</span>
+<span class="chip">Responsive design</span>
+<span class="chip">GitHub (soon)</span>
+<!-- Project Card 1 with GIF (replace src with your own GIF link) -->
+<article class="card">
+<img class="proj-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExazc3cDZuYnlrYjliMWw5dzE2OGVocXZzZjVzNnBpM3l1MnJsdXF6ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/26Fxy3Iz1ari8oytO/giphy.gif" alt="Typing GIF" />
+<h3>My First Web Page</h3>
+<p class="muted">A simple page with a heading, paragraph, image, and a button. I practiced basic tags and links.</p>
+<a class="btn" href="#">View</a>
+</article>
+
+
+<!-- Project Card 2 with image placeholder -->
+<article class="card">
+<img class="proj-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Code project placeholder" />
+<h3>Favorite Animals Page</h3>
+<p class="muted">A gallery of my favorite animals with hover effects and captions.</p>
+<a class="btn" href="#">View</a>
+</article>
+
+
+<!-- Project Card 3 with GIF placeholder -->
+<article class="card">
+<img class="proj-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHRubjBhZmpmY3NlN2NobTFwMGlqbzZ0eWxsNGkzb2VjdjJzYTlqdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Success celebration GIF" />
+<h3>Math Quiz (HTML only)</h3>
+<p class="muted">A small quiz page to practice forms, inputs, and buttons.</p>
+<a class="btn" href="#">View</a>
+</article>
+</div>
+</section>
+
+
+<!-- ====== Achievements ====== -->
+<section id="achievements" class="reveal">
+<h2>Achievements</h2>
+<ul>
+<li>🏅 Won a school  cricket championship (2024)</li>
+<li>📚 Read 20+ books this year</li>
+<li>💻 Built 5+ mini webpages while learning</li>
+</ul>
+</section>
+
+
+<!-- ====== Hobbies ====== -->
+<section class="reveal">
+<h2>Hobbies</h2>
+<p>I enjoy coding, cricket, drawing robots, and playing strategy games like chess. ♟️</p>
+</section>
+
+
+<!-- ====== Contact ====== -->
+<section id="contact" class="reveal">
+<h2>Contact Me</h2>
+<p class="muted">This form won’t actually send anything yet, but I’ll connect it when I learn JavaScript!</p>
+<form onsubmit="event.preventDefault(); alert('Thanks! I will learn JS to make this work soon 😄');">
+<input type="text" placeholder="Your name" required>
+<input type="email" placeholder="Your email" required>
+<textarea placeholder="Your message"></textarea>
+<button class="btn" type="submit">Send</button>
+</form>
+</section>
+</main>
+
+
+<footer>
+Made with ❤️ by Arham • © <span id="year"></span>
+</footer>
+
+
+<!-- ====== Tiny JavaScript for typing + scroll reveal ====== -->
+<script>
+// Typewriter effect for the subtitle
+const text = "I like building simple websites and learning new things!";
+const el = document.getElementById('typed');
+let i = 0;
+function type(){
+if(i <= text.length){
+el.textContent = text.slice(0, i++);
+setTimeout(type, 40);
+}
+}
+type();
+
+
+// Reveal on scroll (adds .show class)
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+
+// Dynamic year in footer
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
